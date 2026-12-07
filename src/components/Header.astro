@@ -18,24 +18,21 @@ const isActive = (href: string) => {
 };
 ---
 
-<header class="theme-bg-primary border-b sticky top-0 z-50 transition-colors" style="border-color: var(--border-color);">
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-16">
+<header class="site-header">
+  <nav class="site-header-bar" aria-label="Main">
+    <div class="site-header-row">
       <!-- Logo -->
-      <a href="/" class="font-bold text-xl theme-text-primary hover:text-brand transition-colors">
+      <a href="/" class="font-bold text-lg tracking-tight whitespace-nowrap theme-text-primary">
         Build with Jeremy
       </a>
 
       <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-6">
+      <div class="hidden md:flex items-center gap-1">
         {navLinks.map((link) => (
           <a
             href={link.href}
-            class={`text-sm font-medium transition-colors ${
-              isActive(link.href)
-                ? 'text-brand'
-                : 'theme-text-secondary hover:theme-text-primary'
-            }`}
+            class:list={['nav-link', isActive(link.href) && 'is-active']}
+            aria-current={currentPath === link.href ? 'page' : undefined}
           >
             {link.label}
           </a>
@@ -43,7 +40,7 @@ const isActive = (href: string) => {
         <a
           href="/contact/"
           data-track="cta_click"
-          class="btn btn-primary text-sm"
+          class="btn btn-primary text-sm ml-3"
         >
           Work With Me
         </a>
@@ -53,7 +50,7 @@ const isActive = (href: string) => {
       <div class="flex items-center md:hidden">
         <button
           type="button"
-          class="p-2 rounded-md theme-text-secondary hover:theme-text-primary hover:theme-bg-secondary transition-colors"
+          class="nav-link"
           id="mobile-menu-button"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -67,16 +64,12 @@ const isActive = (href: string) => {
     </div>
 
     <!-- Mobile Navigation -->
-    <div class="hidden md:hidden" id="mobile-menu">
-      <div class="px-2 pt-2 pb-3 space-y-1 border-t" style="border-color: var(--border-color);">
+    <div class="mobile-menu hidden md:hidden" id="mobile-menu">
+      <div class="pt-2 space-y-1">
         {navLinks.map((link) => (
           <a
             href={link.href}
-            class={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
-              isActive(link.href)
-                ? 'text-brand theme-bg-secondary'
-                : 'theme-text-secondary hover:theme-text-primary hover:theme-bg-secondary'
-            }`}
+            class:list={['nav-panel-link px-3 py-2 text-base font-medium', isActive(link.href) && 'is-active']}
           >
             {link.label}
           </a>
@@ -84,7 +77,7 @@ const isActive = (href: string) => {
         <a
           href="/contact/"
           data-track="cta_click"
-          class="block px-3 py-2 mt-2 btn btn-primary text-center"
+          class="btn btn-primary w-full mt-3"
         >
           Work With Me
         </a>

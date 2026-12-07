@@ -6,7 +6,6 @@ import { crossBrandHref } from '../../utils/cross-brand';
 const services = [
   {
     tag: 'Fractional COO',
-    tagColor: 'primary-light',
     title: 'Strategic Ops Partner',
     tier: 'retainer',
     subtitle: 'Ongoing partnership with hands-on systems shipping',
@@ -30,7 +29,6 @@ const services = [
   },
   {
     tag: 'Quick Start',
-    tagColor: 'accent',
     title: '2-Week Systems Sprint',
     tier: 'sprint',
     subtitle: 'Clarity + momentum fast',
@@ -48,7 +46,6 @@ const services = [
   },
   {
     tag: 'AI Enablement',
-    tagColor: 'brand',
     title: 'AI Audit & Team Training',
     tier: 'ai-audit',
     subtitle: 'Practical AI adoption that saves time this quarter',
@@ -127,7 +124,7 @@ const faqs = [
   <!-- Header Section -->
   <section class="theme-bg-primary py-16 lg:py-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-brand font-semibold mb-3">Services</p>
+      <p class="kicker mb-3">Services</p>
       <h1 class="text-4xl md:text-5xl font-bold theme-text-primary">
         Choose the engagement that fits.
       </h1>
@@ -143,12 +140,7 @@ const faqs = [
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {services.map((service) => (
           <div class={`theme-bg-primary rounded-2xl p-8 border transition-colors ${service.featured ? 'ring-2 ring-primary-light' : ''}`} style="border-color: var(--border-color);">
-            {service.featured && (
-              <div class="text-xs font-semibold text-primary-light uppercase tracking-wide mb-2">Primary Offer</div>
-            )}
-            <div class={`inline-block px-3 py-1 bg-${service.tagColor}/20 text-${service.tagColor} text-sm font-semibold rounded-full mb-4`}>
-              {service.tag}
-            </div>
+            <p class="kicker mb-2">{service.featured ? `Primary Offer · ${service.tag}` : service.tag}</p>
             <h2 class="text-2xl font-bold theme-text-primary">{service.title}</h2>
             <p class="text-sm text-brand font-medium mt-1">{service.subtitle}</p>
             <p class="mt-4 theme-text-secondary">{service.description}</p>
@@ -171,11 +163,7 @@ const faqs = [
             {service.focusAreas && (
               <div class="mt-6">
                 <p class="text-sm font-semibold theme-text-primary mb-3">Typical focus areas:</p>
-                <div class="flex flex-wrap gap-2">
-                  {service.focusAreas.map((area) => (
-                    <span class="text-xs px-2 py-1 bg-brand/10 text-brand rounded-full">{area}</span>
-                  ))}
-                </div>
+                <p class="text-sm theme-text-secondary">{service.focusAreas.join(', ')}</p>
               </div>
             )}
 
@@ -200,7 +188,7 @@ const faqs = [
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <span class="text-xs font-semibold text-accent uppercase tracking-wide">New Offer</span>
+              <span class="kicker">New Offer</span>
             </div>
             <h3 class="text-xl md:text-2xl font-bold theme-text-primary">AI Employee Setup</h3>
             <p class="mt-2 theme-text-secondary">
