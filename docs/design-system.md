@@ -9,11 +9,13 @@ One design system, two sites. This is the only doc for it; both sites' CLAUDE.md
 - the palette (`:root` light, `.dark` dark) and layout variables
 - the dark-mode mechanism: `@custom-variant dark` so Tailwind `dark:` follows the `.dark` class the theme toggle sets, not the OS
 - the brand `@theme` block (colors, fonts)
-- base, prose, buttons, card, theme-aware and inverse-section utilities, brand color utilities, gradient text, focus states, stat/testimonial/FAQ styles, `fadeInUp`, `.theme-toggle`, and a global reduced-motion guard
+- base, prose, buttons, card, theme-aware and inverse-section utilities, brand color utilities, the floating site header, `.kicker`, focus states, stat/testimonial/FAQ styles, motion, `.theme-toggle`, and a global reduced-motion guard
+
+`src/scripts/motion.ts` is shared the same way (scroll fade-ins and the header's scrolled state)
 
 Each site's `src/styles/global.css` is `@import "tailwindcss"`, then `@import "./tokens.css"`, then site-only rules (BMS: the hero animation stack).
 
-**The rule:** edit `tokens.css` in buildwithjeremy-website only. Copy it to buildmysystem-website in the same sitting and ship both. `npm run check:shared` in either repo compares the shared files against the sibling clone at `../<sibling>` (or `SHARED_SIBLING_DIR`) and warns on drift. It never fails a build.
+**The rule:** edit `tokens.css` and `motion.ts` in buildwithjeremy-website only. Copy them to buildmysystem-website in the same sitting and ship both. `npm run check:shared` in either repo compares the shared files against the sibling clone at `../<sibling>` (or `SHARED_SIBLING_DIR`) and warns on drift. It never fails a build.
 
 Not shared, on purpose: `pricing.ts`, copy and nav, brand voice, `schema.ts` entity facts, `llms.txt`, Keystatic/MDX (BWJ blog only), the BMS hero animation stack, `trailingSlash` (BWJ `always`, BMS `never`, each matching what Google indexed), GA ids. Components such as `ThemeToggle`, `QuickAnswer` and `BrandHandoff` exist in both repos with brand-specific copy; keep their markup on the shared classes below so they render the same way. Decision record: BWJ-Ops `website-design-system-sharing-2026-09-28.md`.
 
@@ -31,19 +33,44 @@ Rules:
 3. Never hardcode Tailwind grays (`text-gray-900`, `bg-gray-50`) or raw `dark:` color pairs for surfaces and text. Use the theme classes, which already switch with the toggle.
 
 Classes:
-- Brand: `text-brand` / `bg-brand`, `text-primary-color` / `bg-primary-color`, `text-primary-light`, `text-accent` / `bg-accent`, `text-accent-dark` (icons on light backgrounds), `text-gradient`, `text-gradient-accent`
+- Brand: `text-brand` / `bg-brand`, `text-primary-color` / `bg-primary-color`, `text-primary-light`, `text-accent` / `bg-accent`, `text-accent-dark` (icons on light backgrounds)
 - Surfaces and text: `theme-bg-primary|secondary|tertiary`, `theme-text-primary|secondary|tertiary|muted`
 - Inverse sections (dark in both themes, e.g. footers and dark CTA bands): `theme-bg-inverse`, `theme-text-inverse`, `theme-text-inverse-muted`, `theme-text-inverse-faint`, `theme-border-inverse`, `theme-bg-inverse-card`, `btn-outline-inverse`. Headings inside `theme-bg-inverse` pick up `--text-inverse` automatically.
 - Borders: `style="border-color: var(--border-color);"` or the `card` class.
 
 ## Typography
 
-`font-family: 'Google Sans Flex', 'Inter', system-ui, sans-serif;` (loaded in each Layout). Headings are `font-bold`.
+`font-family: 'Google Sans Flex', 'Inter', system-ui, sans-serif;` (loaded in each Layout). Headings are `font-bold`, tightened and balanced in the base layer.
 
 - H1: `text-4xl sm:text-5xl lg:text-6xl`
 - H2: `text-3xl md:text-4xl`
 - H3: `text-xl` or `text-lg`
 - Stat values: `text-accent`, `text-3xl md:text-5xl font-bold`
+
+- The short line above a heading: `.kicker`. Plain, gray, as typed.
+
+## Keep it from looking generated
+
+Removed from both sites 2026-12-07 (WI 262aecee). Do not bring them back:
+- Labels above headings inside a chip, or in uppercase with wide letter-spacing. Use `.kicker`.
+- Gradient or animated headline text. Emphasis is `text-brand`, one solid color. (`text-gradient` and `text-gradient-accent` still exist as solid-color aliases for old markup.)
+- Blurred color glows behind images, purple-to-blue gradient bands, pulsing dots. Closing CTA bands are solid `bg-brand-dark`.
+- Cards that lift on hover but go nowhere. `.card` tints its border; only `a.card` lifts.
+
+Pills are for things you can click (buttons, nav, filter links) and for a plan badge such as "Recommended".
+
+## Header
+
+`.site-header` > `.site-header-bar` > `.site-header-row`: a floating, see-through outlined bar (blurred glass, 4rem tall, at most 68rem wide), that turns into a rounded panel when the mobile menu opens. Links are `.nav-link`, menu rows `.nav-panel-link`, both with `.is-active`. The header takes no space in the flow: the first element in `<main>` runs underneath it and gets a spacer of `--header-h`, so its background reaches the top of the window. If that first element is a flex container, give it `pt-(--header-h)` as well (see `checkout/`).
+
+## Motion
+
+One easing (`--ease-soft`), small distances, once per page view:
+1. On load, the block holding the `h1` fades up line by line and the element beside it follows. CSS only, no markup needed.
+2. On scroll, `motion.ts` fades in each block of a `<main>` section that started below the fold; cards in a grid follow each other. Articles, `.prose` and forms are skipped. Opt out with `data-no-reveal`.
+3. Between pages, a crossfade with the header held still (browsers without view transitions just navigate).
+
+Nothing is hidden by CSS alone, so pages are complete without JavaScript, and all of it is off under `prefers-reduced-motion`.
 
 ## Primitives
 

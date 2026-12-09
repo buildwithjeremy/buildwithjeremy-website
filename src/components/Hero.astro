@@ -32,7 +32,7 @@ const {
       <!-- Content -->
       <div>
         {eyebrow && (
-          <p class="text-brand font-semibold mb-3 text-sm uppercase tracking-wide">{eyebrow}</p>
+          <p class="kicker mb-3">{eyebrow}</p>
         )}
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold theme-text-primary leading-tight">
           <Fragment set:html={headline} />
@@ -66,12 +66,11 @@ const {
 
       <!-- Image -->
       {imageSrc && (
-        <div class="relative">
-          <div class="absolute -inset-4 bg-gradient-to-r from-primary/20 via-brand/20 to-accent/20 rounded-3xl blur-xl"></div>
+        <div>
           <img
             src={imageSrc}
             alt={imageAlt}
-            class="relative rounded-2xl shadow-2xl w-full"
+            class="rounded-2xl shadow-xl w-full"
             loading="eager"
           />
         </div>
