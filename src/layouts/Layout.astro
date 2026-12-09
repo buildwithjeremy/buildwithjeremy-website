@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/google-sans-flex/wght.css';
+import fontLatin from '@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { organizationSchema, websiteSchema, personSchema } from '../utils/schema';
 import Header from '../components/Header.astro';
@@ -47,7 +49,8 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#1e293b" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Primary Meta Tags -->
@@ -84,10 +87,8 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
 
-    <!-- Fonts - Google Sans Flex with Inter fallback -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Font: self-hosted Google Sans Flex (variable, latin preloaded; other scripts load on demand) -->
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
 
     <!-- Additional head content slot -->
     <slot name="head" />

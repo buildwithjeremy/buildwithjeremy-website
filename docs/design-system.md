@@ -40,10 +40,10 @@ Classes:
 
 ## Typography
 
-`font-family: 'Google Sans Flex', 'Inter', system-ui, sans-serif;` (loaded in each Layout). Headings are `font-bold`, tightened and balanced in the base layer.
+Google Sans Flex, self-hosted as a variable font (`@fontsource-variable/google-sans-flex`, imported and the latin file preloaded in each Layout). No Google Fonts request, no second family. Headings are `font-bold`, tightened and balanced in the base layer.
 
-- H1: `text-4xl sm:text-5xl lg:text-6xl`
-- H2: `text-3xl md:text-4xl`
+Type scale (tokens.css, components layer, fluid with the viewport): `type-display` (page heroes), `type-h1`, `type-h2` (section headings), `type-h3`, `type-lead` (the paragraph under a hero heading). Use these instead of choosing `text-4xl`/`text-5xl` per page. Prices and stats use `tabular` (fixed-width digits); `<Price>` already does.
+
 - H3: `text-xl` or `text-lg`
 - Stat values: `text-accent`, `text-3xl md:text-5xl font-bold`
 
@@ -59,6 +59,10 @@ Removed from both sites 2026-12-07 (WI 262aecee). Do not bring them back:
 
 Pills are for things you can click (buttons, nav, filter links) and for a plan badge such as "Recommended".
 
+## Copy punctuation
+
+No em dashes in paragraphs, subheadings, FAQ answers, meta descriptions or anything that is a full sentence (Jeremy, 2026-12-09). Use a period, comma, colon or parentheses. An em dash may stay only as a sparing separator in a short label, a title separator in `<title>`, or an attribution line ("— Name, Source").
+
 ## Header
 
 `.site-header` > `.site-header-bar` > `.site-header-row`: a floating, see-through outlined bar (blurred glass, 4rem tall, at most 68rem wide), that turns into a rounded panel when the mobile menu opens. Links are `.nav-link`, menu rows `.nav-panel-link`, both with `.is-active`. The header takes no space in the flow: the first element in `<main>` runs underneath it and gets a spacer of `--header-h`, so its background reaches the top of the window. If that first element is a flex container, give it `pt-(--header-h)` as well (see `checkout/`).
@@ -67,7 +71,7 @@ Pills are for things you can click (buttons, nav, filter links) and for a plan b
 
 One easing (`--ease-soft`), small distances, once per page view:
 1. On load, the block holding the `h1` fades up line by line and the element beside it follows. CSS only, no markup needed.
-2. On scroll, `motion.ts` fades in each block of a `<main>` section that started below the fold; cards in a grid follow each other. Articles, `.prose` and forms are skipped. Opt out with `data-no-reveal`.
+2. On scroll, `motion.ts` fades in each section's heading block (a short rise) and its images (a slight settle from 97% scale), once, only if they started below the fold. Body copy and cards do not move. Articles, `.prose`, forms and anything inside a card are skipped. Opt out with `data-no-reveal`.
 3. Between pages, a crossfade with the header held still (browsers without view transitions just navigate).
 
 Nothing is hidden by CSS alone, so pages are complete without JavaScript, and all of it is off under `prefers-reduced-motion`.

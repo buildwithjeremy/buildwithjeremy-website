@@ -30,7 +30,7 @@ export const POST: APIRoute = async ({ request, url }) => {
       customerEmail?: string;
     };
 
-    // Validate — hosting is always required
+    // Validate: hosting is always required
     if (plan !== 'hosting') {
       return new Response(
         JSON.stringify({ error: 'Invalid plan. Hosting is the required base plan.' }),

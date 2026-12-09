@@ -225,8 +225,9 @@
   --color-light: #f2f2f2;
 
   /* Fonts - Google Sans Flex */
-  --font-sans: 'Google Sans Flex', 'Inter', system-ui, sans-serif;
-  --font-heading: 'Google Sans Flex', 'Inter', system-ui, sans-serif;
+  /* Self-hosted variable font (@fontsource-variable/google-sans-flex, imported in Layout). */
+  --font-sans: 'Google Sans Flex Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Google Sans Flex Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 /* ===== BASE STYLES ===== */
@@ -259,6 +260,16 @@ body {
 
   p {
     text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 22%, transparent);
+  }
+
+  /* Every text link in running copy shows it is a link on hover. */
+  :where(main p, main li) a:not(.btn):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   :where(a, button, summary):focus-visible {
@@ -416,6 +427,50 @@ a.card:hover {
 
 .dark a.card:hover {
   box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* ===== TYPE SCALE =====
+   One scale for both sites. Use these on headings and lead paragraphs instead of
+   picking text-4xl / text-5xl per page. They live in the components layer, so a
+   Tailwind utility on the same element still wins when a page needs an exception. */
+@layer components {
+  .type-display {
+    font-size: clamp(2.5rem, 1.7rem + 3.2vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .type-h1 {
+    font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+
+  .type-h2 {
+    font-size: clamp(1.875rem, 1.55rem + 1.3vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .type-h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  .type-lead {
+    font-size: clamp(1.125rem, 1.03rem + 0.4vw, 1.3125rem);
+    line-height: 1.6;
+  }
+}
+
+/* Numbers that sit in columns or change (prices, stats) keep a fixed width. */
+.stat-number,
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ===== KICKER =====
@@ -728,7 +783,8 @@ main > :first-child::before {
 
 .nav-panel-link {
   display: block;
-  border-radius: 0.75rem;
+  /* Nested radius: the panel's 1rem minus its 0.5rem padding. */
+  border-radius: 0.5rem;
   color: var(--text-secondary);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -751,9 +807,10 @@ main > :first-child::before {
 /* ===== MOTION =====
    1. Page load: the block that holds the h1 fades up, line by line, and the
       element beside or below it follows. CSS only.
-   2. Scroll: src/scripts/motion.ts adds .reveal-pending to blocks that start
-      below the fold and fades each in once. No JS means no class, so nothing
-      is ever hidden by CSS alone.
+   2. Scroll: src/scripts/motion.ts fades in section headings and images that
+      start below the fold, once each. Body copy and cards do not move: motion
+      marks where a section starts, it does not perform. No JS means no class,
+      so nothing is ever hidden by CSS alone.
    3. Navigation: pages crossfade, the header holds still.
    All of it is off under prefers-reduced-motion. Opt a block out of 2 with
    data-no-reveal. */

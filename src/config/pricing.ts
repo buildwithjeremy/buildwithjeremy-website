@@ -7,7 +7,7 @@
  * 3. Deploy
  *
  * Existing subscribers stay on their current price automatically (Stripe
- * handles this — they reference the old Price ID on their subscription).
+ * handles this: they reference the old Price ID on their subscription).
  */
 
 // ─── Core Products ───
@@ -31,7 +31,7 @@ export const unlimitedEdits = {
   name: 'Custom App - Unlimited Edits',
   amount: 50000, // cents → $500/mo
   label: 'Unlimited Edits',
-  description: 'Ongoing feature requests, tweaks, and improvements — no scoping, no quoting.',
+  description: 'Ongoing feature requests, tweaks, and improvements. No scoping, no quoting.',
 } as const;
 
 // ─── Add-ons ───
