@@ -104,7 +104,7 @@
 
   /* Motion + header geometry */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 5rem;
+  --header-h: 5.5rem;
   color-scheme: light;
 }
 
@@ -654,39 +654,40 @@ main > :first-child::before {
 }
 
 .site-header-bar {
-  max-width: 78rem;
+  max-width: 68rem;
   margin-inline: auto;
-  padding: 0 0.5rem 0 1.5rem;
-  /* Half of the 3.5rem row: a full pill when closed, a rounded panel when the mobile menu is open. */
-  border-radius: 1.75rem;
+  padding: 0 0.625rem 0 1.75rem;
+  /* Half of the 4rem row: a full pill when closed, a rounded panel when the mobile menu is open. */
+  border-radius: 2rem;
   border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
-  background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
-  backdrop-filter: blur(16px) saturate(1.6);
+  /* Glass: the page shows through, blurred, in both themes. */
+  background-color: color-mix(in srgb, var(--bg-primary) 62%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
   transition: box-shadow 0.4s ease, background-color 0.4s ease;
   pointer-events: auto;
 }
 
 .site-header[data-scrolled] .site-header-bar {
-  background-color: color-mix(in srgb, var(--bg-primary) 92%, transparent);
+  background-color: color-mix(in srgb, var(--bg-primary) 72%, transparent);
   box-shadow: 0 12px 32px -18px rgba(0, 3, 26, 0.35);
 }
 
-/* An open menu sits on a solid surface. */
+/* An open menu is still glass, just less see-through, so its links stay easy to read. */
 .site-header-bar:has([aria-expanded="true"]) {
-  background-color: var(--bg-primary);
+  background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);
 }
 
 .site-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* 3.5rem outer height, minus the two 1px borders */
-  height: calc(3.5rem - 2px);
+  /* 4rem outer height, minus the two 1px borders */
+  height: calc(4rem - 2px);
 }
 
 .site-header .btn {
-  padding: 0.5rem 1.125rem;
+  padding: 0.5625rem 1.25rem;
 }
 
 .nav-link {
@@ -739,7 +740,7 @@ main > :first-child::before {
 }
 
 .mobile-menu {
-  max-height: calc(100dvh - 5.5rem);
+  max-height: calc(100dvh - 6rem);
   margin-right: -0.5rem;
   margin-left: -1.5rem;
   padding: 0.25rem 0.75rem 0.75rem;

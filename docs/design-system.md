@@ -61,7 +61,7 @@ Pills are for things you can click (buttons, nav, filter links) and for a plan b
 
 ## Header
 
-`.site-header` > `.site-header-bar` > `.site-header-row`: a floating outlined bar, 3.5rem tall, that turns into a rounded panel when the mobile menu opens. Links are `.nav-link`, menu rows `.nav-panel-link`, both with `.is-active`. The header takes no space in the flow: the first element in `<main>` runs underneath it and gets a spacer of `--header-h`, so its background reaches the top of the window. If that first element is a flex container, give it `pt-(--header-h)` as well (see `checkout/`).
+`.site-header` > `.site-header-bar` > `.site-header-row`: a floating, see-through outlined bar (blurred glass, 4rem tall, at most 68rem wide), that turns into a rounded panel when the mobile menu opens. Links are `.nav-link`, menu rows `.nav-panel-link`, both with `.is-active`. The header takes no space in the flow: the first element in `<main>` runs underneath it and gets a spacer of `--header-h`, so its background reaches the top of the window. If that first element is a flex container, give it `pt-(--header-h)` as well (see `checkout/`).
 
 ## Motion
 
