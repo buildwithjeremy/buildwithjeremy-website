@@ -9,7 +9,7 @@ const faqs = [
   {
     question: 'What is a strategic operations partner?',
     answer:
-      'A strategic operations partner is a senior operator who works inside your business part-time to fix how it runs — the handoffs, the systems, the reporting, the things that break when you grow. Unlike a consultant who delivers a report, a partner stays to build and run what they recommend. Think of it as a fractional COO who also does the implementation.',
+      'A strategic operations partner is a senior operator who works inside your business part-time to fix how it runs: the handoffs, the systems, the reporting, the things that break when you grow. Unlike a consultant who delivers a report, a partner stays to build and run what they recommend. Think of it as a fractional COO who also does the implementation.',
   },
   {
     question: 'How is that different from a management consultant?',
@@ -19,7 +19,7 @@ const faqs = [
   {
     question: 'How is it different from hiring an operations manager?',
     answer:
-      'An operations manager runs the operation you already have. A strategic operations partner changes what the operation is. You usually want the partner first — otherwise you hire a manager into a mess and ask them to fix the thing they are also drowning in.',
+      'An operations manager runs the operation you already have. A strategic operations partner changes what the operation is. You usually want the partner first. Otherwise you hire a manager into a mess and ask them to fix the thing they are also drowning in.',
   },
   {
     question: 'When does a business actually need one?',
@@ -34,7 +34,7 @@ const faqs = [
   {
     question: 'How long does an engagement last?',
     answer:
-      'Long enough for the systems to outlive the engagement, which is usually a few months rather than a few weeks. The goal is explicitly to become unnecessary — if you still need me in year three to keep things running, I built the wrong thing.',
+      'Long enough for the systems to outlive the engagement, which is usually a few months rather than a few weeks. The goal is explicitly to become unnecessary. If you still need me in year three to keep things running, I built the wrong thing.',
   },
 ];
 
@@ -46,7 +46,7 @@ const jsonLd = [
   serviceSchema({
     name: 'Strategic Operations Partner',
     description:
-      'Part-time senior operations leadership for service businesses — diagnosing bottlenecks, building systems, and staying to run them.',
+      'Part-time senior operations leadership for service businesses: diagnosing bottlenecks, building systems, and staying to run them.',
     url,
   }),
   faqSchema(faqs),
@@ -55,7 +55,7 @@ const jsonLd = [
 
 <Layout
   title="What Is a Strategic Operations Partner?"
-  description="A senior operator who works inside your business part-time to fix how it runs — and stays to build what they recommend. What it is, how it differs from consulting, and when you need one."
+  description="A senior operator who works inside your business part-time to fix how it runs, and stays to build what they recommend. What it is, how it differs from consulting, and when you need one."
   jsonLd={jsonLd}
 >
   <article class="py-16 lg:py-24">
@@ -68,7 +68,7 @@ const jsonLd = [
         </h1>
         <p class="mt-6 text-xl leading-relaxed text-gray-700 dark:text-gray-300">
           A strategic operations partner is a senior operator who works inside your business part-time to fix how it
-          runs — the handoffs, the systems, the reporting, the things that quietly break when you grow. Unlike a
+          runs: the handoffs, the systems, the reporting, the things that quietly break when you grow. Unlike a
           consultant who delivers a report and leaves, a partner stays to build and run what they recommend.
         </p>
       </header>
@@ -79,7 +79,7 @@ const jsonLd = [
           <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Why the distinction matters</h2>
           <p class="mt-4 text-gray-700 dark:text-gray-300 leading-relaxed">
             I spent 12 years at Google in operations, programs, and product launches. The thing that transfers is not
-            the scale — it is knowing what a system looks like before it exists, and being willing to build it rather
+            the scale. It is knowing what a system looks like before it exists, and being willing to build it rather
             than describe it. Most operational advice fails at the implementation step, because the person giving it
             has already left by then.
           </p>
@@ -98,7 +98,7 @@ const jsonLd = [
           <ul class="mt-6 space-y-4">
             {[
               ['Everything routes through you', 'Decisions wait for you. Quotes wait for you. The team is capable and still blocked, because the knowledge lives in your head rather than in a system.'],
-              ['Growth makes things worse', 'A good month creates more chaos than a slow one. That is the clearest sign the operation does not scale — success is currently a problem.'],
+              ['Growth makes things worse', 'A good month creates more chaos than a slow one. That is the clearest sign the operation does not scale: success is currently a problem.'],
               ['The real numbers live in a spreadsheet', 'You have software, and you still manage by a sheet somebody updates by hand. That gap is where money leaks.'],
               ['You have hired to fix it and it did not', 'Adding people to an operation that does not work produces a bigger operation that does not work.'],
             ].map(([t, d]) => (

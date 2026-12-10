@@ -21,17 +21,17 @@ const clientPricing = JSON.stringify(getClientPricing());
 const addonEntries = Object.entries(addons);
 
 const pricingFaqs = [
-  { question: `What's included in the ${formatPrice(hosting.amount)}/mo base?`, answer: 'Hosting, infrastructure, monitoring, backups, security patches, dependency updates, bug fixes, and email & phone support. Your system stays up, secure, and maintained. No per-seat pricing — just one flat fee.' },
-  { question: 'Can I start with just hosting and add Unlimited Edits later?', answer: "Absolutely. Many clients start with hosting and add Unlimited Edits when they're ready to iterate. You can add or remove it any time — it's month-to-month with no commitment." },
+  { question: `What's included in the ${formatPrice(hosting.amount)}/mo base?`, answer: 'Hosting, infrastructure, monitoring, backups, security patches, dependency updates, bug fixes, and email & phone support. Your system stays up, secure, and maintained. No per-seat pricing, just one flat fee.' },
+  { question: 'Can I start with just hosting and add Unlimited Edits later?', answer: "Absolutely. Many clients start with hosting and add Unlimited Edits when they're ready to iterate. You can add or remove it any time. It's month-to-month with no commitment." },
   { question: 'Can I add or remove add-ons later?', answer: 'Yes. Add-ons can be added or dropped at any time. Changes take effect on your next billing cycle.' },
-  { question: 'What does "usage fees may apply" mean?', answer: "Some AI features (video, image, voice) use third-party APIs with per-use costs. The monthly fee covers the integration and a reasonable amount of usage. If usage exceeds typical levels, we'll work with you on fair overage pricing — no surprises." },
+  { question: 'What does "usage fees may apply" mean?', answer: "Some AI features (video, image, voice) use third-party APIs with per-use costs. The monthly fee covers the integration and a reasonable amount of usage. If usage exceeds typical levels, we'll work with you on fair overage pricing. No surprises." },
   { question: 'Can I cancel anytime?', answer: 'Yes. No contracts, no cancellation fees. Email us or manage it directly through your billing portal.' },
 ];
 ---
 
 <Layout
   title="Your Plan | Build with Jeremy"
-  description="Manage your custom software plan. Hosting, unlimited edits, and powerful add-ons — all managed by Build with Jeremy."
+  description="Manage your custom software plan. Hosting, unlimited edits, and powerful add-ons, all managed by Build with Jeremy."
   noindex={true}
   jsonLd={[
     breadcrumbSchema([
@@ -57,7 +57,7 @@ const pricingFaqs = [
 
       <!-- Cancelled banner (shown when returning from Stripe) -->
       <div id="cancelled-banner" class="hidden mb-8 p-4 rounded-xl bg-brand/10 text-center">
-        <p class="theme-text-primary">No worries — your selection is still here. No charges were made.</p>
+        <p class="theme-text-primary">No worries, your selection is still here. No charges were made.</p>
       </div>
 
       <!-- ═══ BASE PLAN (always included) ═══ -->
@@ -88,7 +88,7 @@ const pricingFaqs = [
         </div>
       </div>
 
-      <!-- ═══ UNLIMITED EDITS — featured upgrade ═══ -->
+      <!-- ═══ UNLIMITED EDITS: featured upgrade ═══ -->
       <div class="mb-12">
         <h2 class="text-2xl font-bold theme-text-primary mb-2">Ready to keep improving?</h2>
         <p class="theme-text-secondary mb-4">Most clients add this once they're ready to iterate on their system.</p>
@@ -135,7 +135,7 @@ const pricingFaqs = [
       <!-- ═══ FEATURE ADD-ONS ═══ -->
       <div class="mb-12">
         <h2 class="text-2xl font-bold theme-text-primary mb-2">Feature Add-ons</h2>
-        <p class="theme-text-secondary mb-6">Each add-on adds real capability — and real maintenance complexity. Add or drop anytime.</p>
+        <p class="theme-text-secondary mb-6">Each add-on adds real capability, and real maintenance complexity. Add or drop anytime.</p>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {addonEntries.map(([key, addon]) => (
@@ -202,14 +202,14 @@ const pricingFaqs = [
               What's included in the {formatPrice(hosting.amount)}/mo base?
               <svg class="h-5 w-5 transition-transform group-open:rotate-180 theme-text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </summary>
-            <p class="mt-3 text-sm theme-text-secondary">Hosting, infrastructure, monitoring, backups, security patches, dependency updates, bug fixes, and email & phone support. Your system stays up, secure, and maintained. No per-seat pricing — just one flat fee.</p>
+            <p class="mt-3 text-sm theme-text-secondary">Hosting, infrastructure, monitoring, backups, security patches, dependency updates, bug fixes, and email & phone support. Your system stays up, secure, and maintained. No per-seat pricing, just one flat fee.</p>
           </details>
           <details data-track="faq_open" class="group rounded-xl border p-4 theme-bg-secondary" style="border-color: var(--border-color);">
             <summary class="font-semibold theme-text-primary cursor-pointer list-none flex items-center justify-between">
               Can I start with just hosting and add Unlimited Edits later?
               <svg class="h-5 w-5 transition-transform group-open:rotate-180 theme-text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </summary>
-            <p class="mt-3 text-sm theme-text-secondary">Absolutely. Many clients start with hosting and add Unlimited Edits when they're ready to iterate. You can add or remove it any time — it's month-to-month with no commitment.</p>
+            <p class="mt-3 text-sm theme-text-secondary">Absolutely. Many clients start with hosting and add Unlimited Edits when they're ready to iterate. You can add or remove it any time. It's month-to-month with no commitment.</p>
           </details>
           <details data-track="faq_open" class="group rounded-xl border p-4 theme-bg-secondary" style="border-color: var(--border-color);">
             <summary class="font-semibold theme-text-primary cursor-pointer list-none flex items-center justify-between">
@@ -223,7 +223,7 @@ const pricingFaqs = [
               What does "usage fees may apply" mean?
               <svg class="h-5 w-5 transition-transform group-open:rotate-180 theme-text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </summary>
-            <p class="mt-3 text-sm theme-text-secondary">Some AI features (video, image, voice) use third-party APIs with per-use costs. The monthly fee covers the integration and a reasonable amount of usage. If usage exceeds typical levels, we'll work with you on fair overage pricing — no surprises.</p>
+            <p class="mt-3 text-sm theme-text-secondary">Some AI features (video, image, voice) use third-party APIs with per-use costs. The monthly fee covers the integration and a reasonable amount of usage. If usage exceeds typical levels, we'll work with you on fair overage pricing. No surprises.</p>
           </details>
           <details data-track="faq_open" class="group rounded-xl border p-4 theme-bg-secondary" style="border-color: var(--border-color);">
             <summary class="font-semibold theme-text-primary cursor-pointer list-none flex items-center justify-between">
@@ -256,7 +256,7 @@ const pricingFaqs = [
       addonQuantitySupport[key] = addon.supportsQuantity;
     }
 
-    // State — hosting is always included
+    // State: hosting is always included
     let includeEdits = false;
     const selectedAddons = new Map<string, number>();
 

@@ -4,7 +4,7 @@ import { Resend } from 'resend';
 export const prerender = false;
 
 // Runtime env vars on Vercel come through process.env (import.meta.env gets
-// inlined at build time — see webhook.ts). Fall back to import.meta.env so
+// inlined at build time, see webhook.ts). Fall back to import.meta.env so
 // local dev picks up .env files.
 const MAILERLITE_API_KEY =
   process.env.MAILERLITE_API_KEY ?? import.meta.env.MAILERLITE_API_KEY;
@@ -105,7 +105,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   // If MailerLite is not configured, still return success (graceful degradation)
   if (!MAILERLITE_API_KEY) {
-    console.warn('[newsletter] MAILERLITE_API_KEY not set — skipping subscriber creation');
+    console.warn('[newsletter] MAILERLITE_API_KEY not set, skipping subscriber creation');
     return json({ success: true }, 200);
   }
 
@@ -125,7 +125,7 @@ export const POST: APIRoute = async ({ request }) => {
       console.error('[newsletter] MailerLite API error:', response.status, errorText);
 
       // A custom-field mismatch (e.g. field not created in MailerLite yet) can
-      // 4xx the whole request — retry with a minimal body so the lead is never lost.
+      // 4xx the whole request: retry with a minimal body so the lead is never lost.
       if (Object.keys(fields).length > 0) {
         const minimalBody: Record<string, unknown> = { email };
         if (name) minimalBody.fields = { name };

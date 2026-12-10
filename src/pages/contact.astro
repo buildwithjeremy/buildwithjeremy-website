@@ -47,7 +47,7 @@ const notAFit = [
         Let's fix the bottleneck.
       </h1>
       <p class="mt-4 text-xl theme-text-secondary max-w-2xl mx-auto">
-        Start with a free Systems Audit Call. I'll map what's breaking and recommend the fastest path to remove it—no pressure, no pitch.
+        Start with a free Systems Audit Call. I'll map what's breaking and recommend the fastest path to remove it. No pressure, no pitch.
       </p>
     </div>
   </section>
@@ -347,7 +347,7 @@ const notAFit = [
       if (calendly?.initInlineWidget) {
         calendly.initInlineWidget({ url, parentElement: container });
       } else {
-        // widget.js loads async — fall back to a plain iframe embed
+        // widget.js loads async, so fall back to a plain iframe embed
         const iframe = document.createElement('iframe');
         iframe.src = `${url}&embed_domain=${encodeURIComponent(window.location.host)}&embed_type=Inline`;
         iframe.width = '100%';
@@ -371,7 +371,7 @@ const notAFit = [
       const timeline = String(data.get('timeline') || '');
       const whatsBroken = String(data.get('whats_broken') || '').trim();
 
-      // GA4 — same gtag pattern as GoogleAnalytics.astro (only defined in prod)
+      // GA4: same gtag pattern as GoogleAnalytics.astro (only defined in prod)
       if (typeof (window as any).gtag === 'function') {
         (window as any).gtag('event', 'qualified_booking_start', {
           event_category: 'booking',

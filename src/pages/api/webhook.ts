@@ -114,7 +114,7 @@ async function handleSubscriptionCheckout(
           <ol>
             <li><strong>I'll reach out within 24 hours</strong> with onboarding details and anything I need from you.</li>
             <li><strong>Your services will be set up</strong> and configured based on your plan.</li>
-            <li><strong>Manage anytime</strong> — you can upgrade, downgrade, or cancel with no contracts.</li>
+            <li><strong>Manage anytime</strong>: you can upgrade, downgrade, or cancel with no contracts.</li>
           </ol>
 
           <p>Questions? Just reply to this email.</p>
@@ -209,8 +209,8 @@ async function handleOneTimeCheckout(
 
           <h2>Next Steps</h2>
           <ol>
-            <li><strong>Mac Mini ships in 24-48 hours</strong> — I'll order your dedicated Mac Mini M4 and send you tracking info once it ships.</li>
-            <li><strong>Book your kickoff call now</strong> — Let's get your AI Employee configured. <a href="https://calendly.com/buildwithjeremy/ai-employee">Schedule your kickoff call here</a>.</li>
+            <li><strong>Mac Mini ships in 24-48 hours</strong>: I'll order your dedicated Mac Mini M4 and send you tracking info once it ships.</li>
+            <li><strong>Book your kickoff call now</strong>: Let's get your AI Employee configured. <a href="https://calendly.com/buildwithjeremy/ai-employee">Schedule your kickoff call here</a>.</li>
           </ol>
 
           <p>Questions? Just reply to this email.</p>
