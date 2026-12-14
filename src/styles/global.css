@@ -3,3 +3,13 @@
 /* Shared tokens + primitives (identical in buildmysystem-website). Edit tokens.css
    in this repo only; see the header of that file. Site-only rules go below. */
 @import "./tokens.css";
+
+/* ===== BWJ LOGO (site-only; see src/components/BwjLogo.astro and src/assets/brand/bwj-logo-v1) =====
+   Brand kit rule: the j-dot is the only accent. Purple dot on light, neon green dot on dark only. */
+.bwj-logo { display: block; width: auto; }
+.bwj-logo__letters { fill: #00031a; }
+.bwj-logo__dot { fill: #5565f1; }
+.dark .bwj-logo__letters,
+.bwj-logo--on-dark .bwj-logo__letters { fill: #f2f2f2; }
+.dark .bwj-logo__dot,
+.bwj-logo--on-dark .bwj-logo__dot { fill: #4dfe43; }

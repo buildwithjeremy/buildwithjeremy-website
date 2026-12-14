@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/google-sans-flex/wght.css';
-import fontLatin from '@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2?url';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import fontLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { organizationSchema, websiteSchema, personSchema } from '../utils/schema';
 import Header from '../components/Header.astro';
@@ -21,7 +21,7 @@ interface Props {
 const {
   title = 'Build with Jeremy',
   description = 'Helping solopreneurs and small teams streamline, automate, and scale their businesses.',
-  image = '/og-image.jpg',
+  image = '/og-image.png',
   type = 'website',
   noindex = false,
   publishDate,
@@ -44,11 +44,11 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Favicon: BWJ logo v1 dark tile (src/assets/brand/bwj-logo-v1/favicon) -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
     <meta name="generator" content={Astro.generator} />
@@ -87,7 +87,7 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
 
-    <!-- Font: self-hosted Google Sans Flex (variable, latin preloaded; other scripts load on demand) -->
+    <!-- Font: self-hosted Plus Jakarta Sans (variable, latin preloaded; other scripts load on demand) -->
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
 
     <!-- Additional head content slot -->

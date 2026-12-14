@@ -224,10 +224,10 @@
   --color-dark: #00031a;
   --color-light: #f2f2f2;
 
-  /* Fonts - Google Sans Flex */
-  /* Self-hosted variable font (@fontsource-variable/google-sans-flex, imported in Layout). */
-  --font-sans: 'Google Sans Flex Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-heading: 'Google Sans Flex Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Fonts - Plus Jakarta Sans (the BWJ logo typeface, locked 2026-12-13) */
+  /* Self-hosted variable font (@fontsource-variable/plus-jakarta-sans, imported in Layout). */
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 /* ===== BASE STYLES ===== */
