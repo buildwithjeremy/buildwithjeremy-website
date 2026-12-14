@@ -1,4 +1,5 @@
 ---
+import BwjLogo from './BwjLogo.astro';
 interface Props {
   currentPath?: string;
 }
@@ -22,8 +23,8 @@ const isActive = (href: string) => {
   <nav class="site-header-bar" aria-label="Main">
     <div class="site-header-row">
       <!-- Logo -->
-      <a href="/" class="font-bold text-lg tracking-tight whitespace-nowrap theme-text-primary">
-        Build with Jeremy
+      <a href="/" class="site-logo-link" aria-label="Build with Jeremy, home">
+        <BwjLogo class="h-[18px] sm:h-5" />
       </a>
 
       <!-- Desktop Navigation -->

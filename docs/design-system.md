@@ -40,7 +40,7 @@ Classes:
 
 ## Typography
 
-Google Sans Flex, self-hosted as a variable font (`@fontsource-variable/google-sans-flex`, imported and the latin file preloaded in each Layout). No Google Fonts request, no second family. Headings are `font-bold`, tightened and balanced in the base layer.
+Plus Jakarta Sans (the BWJ logo typeface, adopted on both sites 2026-12-13), self-hosted as a variable font (`@fontsource-variable/plus-jakarta-sans`, weights 200-800, imported and the latin file preloaded in each Layout). No Google Fonts request, no second family. Headings are `font-bold`, tightened and balanced in the base layer.
 
 Type scale (tokens.css, components layer, fluid with the viewport): `type-display` (page heroes), `type-h1`, `type-h2` (section headings), `type-h3`, `type-lead` (the paragraph under a hero heading). Use these instead of choosing `text-4xl`/`text-5xl` per page. Prices and stats use `tabular` (fixed-width digits); `<Price>` already does.
 
@@ -62,6 +62,10 @@ Pills are for things you can click (buttons, nav, filter links) and for a plan b
 ## Copy punctuation
 
 No em dashes in paragraphs, subheadings, FAQ answers, meta descriptions or anything that is a full sentence (Jeremy, 2026-12-09). Use a period, comma, colon or parentheses. An em dash may stay only as a sparing separator in a short label, a title separator in `<title>`, or an attribution line ("— Name, Source").
+
+## Logo (buildwithjeremy.com)
+
+Locked 2026-12-13: lowercase "build with jeremy", outlined from Plus Jakarta Sans 700; the dot of the j is the only accent. Use `<BwjLogo>` (src/components/BwjLogo.astro), never live text. `variant="auto"` (header) follows the theme: ink #00031a with a purple #5565f1 dot in light, #f2f2f2 with a neon green #4dfe43 dot under `.dark`. `variant="on-dark"` (footer, any surface dark in both themes) is always the dark version. Neon green never sits on a light background. Minimum 120 px wide; below that use the icon (the j on a dark tile: favicon set in `public/`, sources and the full web kit in `src/assets/brand/bwj-logo-v1/`, guide PDF there too). Favicon is the dark tile in every theme; the default share image is `public/og-image.png` (dark). Colors are in global.css (`.bwj-logo`), not tokens.css, because buildmysystem.co has its own mark.
 
 ## Header
 
