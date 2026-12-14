@@ -1,0 +1,26 @@
+{
+  "purple": {
+    "hex": "#5565f1",
+    "use": "Brand color; the j-dot on light backgrounds"
+  },
+  "neon_green": {
+    "hex": "#4dfe43",
+    "use": "The j-dot on dark backgrounds only"
+  },
+  "ink": {
+    "hex": "#00031a",
+    "use": "Letters on light backgrounds"
+  },
+  "blue": {
+    "hex": "#122fed",
+    "use": "Links, buttons, UI; never in the logo"
+  },
+  "dark_ground": {
+    "hex": "#0d0d0d",
+    "use": "Dark background"
+  },
+  "dark_text": {
+    "hex": "#f2f2f2",
+    "use": "Letters on dark backgrounds"
+  }
+}
