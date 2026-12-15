@@ -11,8 +11,9 @@
     "check:shared": "node scripts/check-shared-files.mjs",
     "check:claims": "node scripts/check-claims.mjs",
     "check:tracking": "node scripts/check-tracking.mjs",
+    "check:routes": "node scripts/check-routes.mjs",
     "prebuild": "node scripts/check-claims.mjs",
-    "postbuild": "node scripts/check-tracking.mjs"
+    "postbuild": "node scripts/check-routes.mjs && node scripts/check-tracking.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
@@ -37,6 +38,9 @@
   "overrides": {
     "@vercel/routing-utils": {
       "path-to-regexp": "6.3.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.8"
     }
   }
 }

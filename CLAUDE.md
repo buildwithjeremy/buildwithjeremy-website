@@ -1,4 +1,4 @@
-Last verified: 2026-10-16
+Last verified: 2026-12-14
 
 # Build with Jeremy website (buildwithjeremy.com)
 
@@ -6,13 +6,23 @@ Jeremy's personal-brand site: Strategic Ops Partner / fractional COO for small s
 
 ## Stack and commands
 
-Astro 5 (static) + React islands + MDX, Tailwind 4, Keystatic CMS for the blog (admin runs only under `npm run dev` at `/keystatic` locally and is not deployed; config `keystatic.config.ts`), hosted on Vercel (`vercel.json` holds redirects). API routes in `src/pages/api/`: Stripe checkout/subscribe/webhook (see `docs/stripe-integration.md`) and newsletter.
+Astro 7 (static) + React islands + MDX, Tailwind 4, Keystatic CMS for the blog (admin runs only under `npm run dev` at `/keystatic` locally and is not deployed; config `keystatic.config.ts`), hosted on Vercel (`vercel.json` holds redirects). API routes in `src/pages/api/`: Stripe checkout/subscribe/webhook (see `docs/stripe-integration.md`) and newsletter.
 
 ```bash
 npm run dev
-npm run build          # prebuild: check:claims; postbuild: check:tracking
+npm run typecheck      # astro check; CI runs it before the build
+npm run build          # prebuild: check:claims; postbuild: check:routes + check:tracking
 npm run check:shared   # tokens.css must match buildmysystem-website
 ```
+
+A red guard script means the change is wrong, not the guard. `check:routes` fails the build when a page ships without one `<h1>`, a title, a description, a canonical, OG tags, or the right sitemap entry.
+
+## Deploy and CI
+
+- The Vercel project `buildwithjeremy-website` (BWJ team) deploys `main` to production on every merge; each PR gets a preview. Vercel Preview holds no MailerLite key on purpose (website standard, side effects rule 2).
+- `.github/workflows/ci.yml`, job `build` (npm ci, typecheck, build with its guard scripts), runs on every PR and push to `main` on Node 24, the Vercel project's Node. Rulesets on `main`: `bwj-main` (squash only, required check `build`) and `bwj-main-review` (one approving review). Dependabot: `.github/dependabot.yml`.
+- This repo is **public** (personal account `buildwithjeremy`): anything committed is world-readable, history included. Secrets live in Vercel env and 1Password; `.env*` is gitignored.
+- Shared working tree: other Claude sessions and the `bwj-seo-weekly` scheduled task work in `~/Documents/buildwithjeremy-website`. Do your work in a `git worktree`, add files by path, never `git add -A`.
 
 ## Map
 
