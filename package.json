@@ -16,19 +16,19 @@
     "postbuild": "node scripts/check-routes.mjs && node scripts/check-tracking.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
-    "@astrojs/react": "^7.1.10",
-    "@astrojs/sitemap": "^3.7.7",
-    "@astrojs/vercel": "^12.0.1",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^12.0.3",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.14",
+    "astro": "^7.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "resend": "^6.43.2",
-    "stripe": "^23.3.0",
+    "resend": "^6.51.2",
+    "stripe": "^23.4.0",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
