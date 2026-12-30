@@ -44,6 +44,8 @@ const BANNED = [
     why: 'RETIRED: stale by an order of magnitude against actual lifetime revenue.' },
   { re: /\$\s?0\s+down|\bzero\s+down\b(?!time)|we\s+build\s+it\s+for\s+free|we\s+invest\s+the\s+build\s+cost/i,
     why: 'RETIRED 2026-08-28 with the pricing change. The client pays to start.' },
+  { re: /\bfinanc(e|es|ed|ing)\b|payment\s+plans?\b|instal?lments?\b|month\s+13\b/i,
+    why: 'RETIRED 2026-12-20: financing and payment plans are never advertised (Jeremy). He raises them himself on a sales call.' },
   { re: /building\s+software\s+at\s+google/i,
     why: 'MISSTATED: the approved wording is "12 years at Google in operations, programs, and product launches".' },
 ];
